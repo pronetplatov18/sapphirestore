@@ -78,7 +78,7 @@
                 </div>
 <div class="flex items-center space-x-1 font-semibold text-[11px] ml-4">
     <span class="text-slate-400">Валюта:</span>
-    <select id="currency-selector" onchange="вьетнам(this.value)" class="bg-slate-800 text-white border border-slate-600 rounded px-1.5 py-0.5 text-[11px] cursor-pointer">
+<select id="currency-selector" onchange="changeCurrency(this.value)" class="bg-slate-800 text-white border border-slate-600 rounded px-1.5 py-0.5 text-[11px] cursor-pointer">
         <option value="USD">$ USD</option>
         <option value="RUB">₽ RUB</option>
         <option value="KZT">₸ KZT</option>
@@ -1258,7 +1258,7 @@ function updatePricesOnSite() {
     });
 }
 
-}</script>
+</script>
     <!-- Плавающая кнопка онлайн-консультанта -->
 <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
     <!-- Выпадающее меню с мессенджерами -->
