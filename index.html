@@ -1071,15 +1071,14 @@
         <div class="p-5 pt-0 border-t border-slate-100 flex items-center justify-between mt-auto">
             <div>
                 <span class="text-[10px] text-slate-400 block">Цена</span>
-                <span class="font-heading font-black text-lg text-brandRed">$${product.price}</span>
+           <span class="product-price font-heading font-black text-lg text-brandRed" data-base-price="${product.price}">$${product.price}</span>
             </div>
             <button onclick="openProductModal(${product.id})" class="bg-dustyGreen hover:bg-dustyGreenLight text-white font-bold text-xs px-4 py-2.5 rounded-xl transition-colors flex items-center gap-1.5 shadow-sm">
                 <span>Заказать</span> <i class="fa-solid fa-chevron-right text-[10px]"></i>
             </button>
         </div>
     </div>`;
-}
-
+updatePricesOnSite(); }
         // Modal Handler
 function openProductModal(productId) {
     selectedProduct = productsDB.find(p => p.id === productId);
@@ -1087,7 +1086,10 @@ function openProductModal(productId) {
 
     document.getElementById('m-title').innerText = selectedProduct.name;
     document.getElementById('m-category').innerText = selectedProduct.category;
-    document.getElementById('m-price').innerText = `$${selectedProduct.price}`;
+ const mPriceEl = document.getElementById('m-price');
+mPriceEl.setAttribute('data-base-price', selectedProduct.price);
+mPriceEl.classList.add('product-price');
+updatePricesOnSite();
     document.getElementById('m-country').innerText = selectedProduct.country;
     document.getElementById('m-vendor').innerText = selectedProduct.vendor;
     document.getElementById('m-weight').innerText = selectedProduct.weight;
