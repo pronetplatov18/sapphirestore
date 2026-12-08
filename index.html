@@ -777,7 +777,7 @@
 
             <div class="space-y-2">
                 <h4 class="font-heading font-bold text-white text-sm uppercase mb-3">Контакты</h4>
-                <p class="text-slate-300"><a href="https://goo.gl" target="_blank" rel="noopener noreferrer" class="hover:text-brandGreen transition-colors"><i class="fa-solid fa-location-dot text-brandGreen mr-2"></i>Нячанг, Вьетнам</a></p>
+                <p class="text-slate-300"><a href="https://goo.gl/1ejFkCc7hvx7AszE6" target="_blank" rel="noopener noreferrer" class="hover:text-brandGreen transition-colors"><i class="fa-solid fa-location-dot text-brandGreen mr-2"></i>Нячанг, Вьетнам</a></p>
                 <p class="text-slate-300"><a href="https://t.me/pro_platov" target="_blank" rel="noopener noreferrer" class="hover:text-brandGreen transition-colors"><i class="fa-brands fa-telegram text-sky-400 mr-2"></i>Telegram-канал</a></p>
                 <p class="text-slate-300"><a href="https://wa.me/84888594544" target="_blank" rel="noopener noreferrer" class="hover:text-brandGreen transition-colors"><i class="fa-brands fa-whatsapp text-emerald-400 mr-2"></i>WhatsApp поддержка</a></p>
             </div>
@@ -786,15 +786,101 @@
                 <h4 class="font-heading font-bold text-white text-sm uppercase mb-3">Правовая информация</h4>
                <p><a href="javascript:void(0)" onclick="document.getElementById('privacy-modal').classList.remove('hidden')" class="text-slate-400 hover:underline">Политика конфиденциальности</a></p>
                 <p><a href="javascript:void(0)" onclick="alert('Условия обработки данных')" class="text-slate-400 hover:underline">Согласие на обработку данных</a></p>
-                <p><a href="javascript:void(0)" onclick="alert('Правила доставки')" class="text-slate-400 hover:underline">Условия заказа и доставки</a></p>
+            <p><a href="javascript:void(0)" onclick="document.getElementById('delivery-modal').classList.remove('hidden')" class="text-slate-400 hover:underline">Условия заказа и доставки</a></p>
             </div>
-
         </div>
 
         <div class="max-w-7xl mx-auto mt-8 pt-6 border-t border-slate-800 text-center text-slate-500 text-[11px]">
             © 2026 ASIA MART «САПФИР». Все права защищены. Нячанг, Вьетнам.
         </div>
     </footer>
+<!-- ========= MODAL: DELIVERY TERMS ========= -->
+<div id="delivery-modal" onclick="this.classList.add('hidden')" class="fixed inset-0 z-50 hidden bg-darkNeutral/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl border border-slate-200 relative my-8 p-6 sm:p-8" onclick="event.stopPropagation()">
+        <button onclick="document.getElementById('delivery-modal').classList.add('hidden')" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors">
+            <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+
+        <h3 class="font-heading font-bold text-xl text-slate-800 mb-4 pr-8">Условия заказа и доставки</h3>
+
+        <div class="space-y-4 text-sm text-slate-600 max-h-[70vh] overflow-y-auto pr-2">
+            <div>
+                <h4 class="font-bold text-slate-800 mb-1">1. Общие положения</h4>
+                <p>1.1. Настоящий сайт является информационным онлайн-каталогом и предназначен исключительно для ознакомления посетителей с ассортиментом товаров, их характеристиками и ориентировочной стоимостью.</p>
+                <p>1.2. Информация, размещенная на сайте, носит справочный характер и не является публичной офертой. Наличие товаров, актуальные цены и условия доставки уточняются индивидуально при обращении к консультанту.</p>
+                <p>1.3. Все материалы о свойствах продукции (особенно в отношении товаров для здоровья, косметики и добавок) представлены для ознакомления и не заменяют консультацию профильного специалиста или врача.</p>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-slate-800 mb-1">2. Порядок оформления заказа</h4>
+                <p>2.1. Прямая покупка и онлайн-оплата через функционал сайта не осуществляются.</p>
+                <p>2.2. Для уточнения наличия и оформления заявки покупатель связывается с менеджером самостоятельно через кнопку «Консультант» или по указанным на сайте контактам (WhatsApp, Telegram, Zalo, телефон).</p>
+                <p>2.3. Заказ считается согласованным только после подтверждения менеджером в личной переписке актуальной цены, наличия товара, способа оплаты и адреса доставки.</p>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-slate-800 mb-1">3. Оплата</h4>
+                <p>3.1. Доступные способы оплаты (наличными курьеру при получении, банковский перевод на местный счет или перевод по согласованным реквизитам) обсуждаются с менеджером при подтверждении заказа.</p>
+                <p>3.2. Окончательная стоимость заказа фиксируется в переписке перед отправкой товара.</p>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-slate-800 mb-1">4. Условия и сроки доставки</h4>
+                <p>4.1. Доставка осуществляется по территории г. Нячанг и по всему Вьетнаму силами курьерских служб или транспортных компаний.</p>
+                <p>4.2. Стоимость и ориентировочные сроки доставки рассчитываются индивидуально в зависимости от адреса получателя и объема заказа.</p>
+                <p>4.3. Сроки доставки носят ориентировочный характер. Продавец не несет ответственности за задержки, возникшие по вине сторонних курьерских и почтовых служб.</p>
+                <p>4.4. При получении заказа покупатель обязан проверить целостность упаковки и соответствие товара заказу в присутствии курьера.</p>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-slate-800 mb-1">5. Возврат и обмен</h4>
+                <p>5.1. Вопросы обмена или возврата товара ненадлежащего качества (заводской брак, повреждение при транспортировке) решаются в индивидуальном порядке при обращении по контактному номеру, указанному на сайте, с приложением фото- или видеофиксации.</p>
+                <p>5.2. Товары надлежащего качества из категории косметики, средств личной гигиены и пищевых добавок обмену и возврату не подлежат.</p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ========= MODAL: PRIVACY POLICY ========= -->
+<div id="privacy-modal" onclick="this.classList.add('hidden')" class="fixed inset-0 z-50 hidden bg-darkNeutral/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl border border-slate-200 relative my-8 p-6 sm:p-8" onclick="event.stopPropagation()">
+        <button onclick="document.getElementById('privacy-modal').classList.add('hidden')" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors">
+            <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+
+        <h3 class="font-heading font-bold text-xl text-slate-800 mb-4 pr-8">Политика конфиденциальности</h3>
+
+        <div class="space-y-4 text-sm text-slate-600 max-h-[70vh] overflow-y-auto pr-2">
+            <div>
+                <h4 class="font-bold text-slate-800 mb-1">1. Общие положения</h4>
+                <p>1.1. Настоящая Политика конфиденциальности определяет порядок обработки и защиты информации о пользователях информационного каталога ASIA MART «САПФИР» (г. Нячанг, Вьетнам).</p>
+                <p>1.2. Использование сайта означает безоговорочное согласие пользователя с настоящей Политикой и указанными в ней условиями обработки информации.</p>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-slate-800 mb-1">2. Какие данные мы собираем</h4>
+                <p>2.1. Сайт не имеет форм регистрации, личного кабинета и корзины, поэтому не осуществляет прямой сбор и хранение персональных данных пользователей на сервере сайта.</p>
+                <p>2.2. При самостоятельном обращении пользователя по указанным на сайте контактам (WhatsApp, Telegram, Zalo, телефон) пользователь добровольно предоставляет свое имя, номер телефона, никнейм и адрес для доставки заказа.</p>
+                <p>2.3. На сайте могут автоматически собираться обезличенные технические данные (файлы cookie, IP-адрес, тип браузера и устройства) для корректной работы страниц и анализа посещаемости.</p>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-slate-800 mb-1">3. Цели обработки информации</h4>
+                <p>3.1. Данные, переданные пользователем в мессенджерах или по телефону, используются исключительно для консультации по ассортименту, согласования заказа, организации доставки и обратной связи.</p>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-slate-800 mb-1">4. Защита и передача данных третьим лицам</h4>
+                <p>4.1. Администрация сайта принимает необходимые меры для защиты контактных данных клиентов от неправомерного доступа.</p>
+                <p>4.2. Передача данных третьим лицам (имя, телефон и адрес получателя) допускается только курьерским и транспортным службам исключительно в целях доставки оформленного заказа.</p>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-slate-800 mb-1">5. Заключительные положения</h4>
+                <p>5.1. Пользователь вправе в любой момент запросить удаление своей переписки и контактных данных, написав об этом по контактным номерам, указанным на сайте.</p>
+            </div>
+        </div>
+    </div>
+</div>
 
 
     <!-- ================= MODAL: DETAILED PRODUCT VIEW & ORDER ================= -->
