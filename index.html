@@ -133,6 +133,12 @@
                     <a href="https://wa.me/qr/84888594544" target="_blank" class="hidden sm:flex items-center gap-1.5 text-xs font-semibold text-slate-700 hover:text-emerald-600 bg-emerald-50 border border-emerald-200 px-3 py-2 rounded-full transition">
                         <i class="fa-brands fa-whatsapp text-emerald-500 text-sm"></i> WhatsApp
                     </a>
+<!-- Кнопка корзины -->
+   <button id="cart-open-btn" class="relative flex items-center gap-2 bg-brandGreen hover:bg-dustyGreen text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition shadow-sm">
+    <i class="fa-solid fa-basket-shopping"></i>
+   <span class="hidden md:inline">Корзина</span>
+   <span id="cart-badge" class="bg-brandRed text-white text-[11px] font-bold px-1.5 py-0.5 rounded-full">0</span>
+   </button>
 
                     <!-- Mobile Menu Button -->
                     <button onclick="toggleMobileNav()" class="lg:hidden p-2 text-darkNeutral hover:text-dustyGreen focus:outline-none">
@@ -1375,9 +1381,187 @@ function updatePricesOnSite() {
         }
     });
 }
+// ================= ЛОГИКА ПЕРСОНАЛЬНОЙ КОРЗИНЫ =================
+const MY_TELEGRAM = 'pro_platov';
+const MY_WHATSAPP = '84888594544';
+
+let cart = JSON.parse(localStorage.getItem('asia_mart_cart')) || [];
+
+// 1. Создаем окно корзины и добавляем на страницу
+const cartModalHTML = `
+  <div id="cart-modal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl p-6 shadow-2xl">
+      <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+        <h2 class="text-xl font-heading font-bold text-darkNeutral">Ваш заказ</h2>
+        <button id="cart-close-btn" class="text-slate-400 hover:text-darkNeutral text-2xl leading-none">&times;</button>
+      </div>
+      
+      <div id="cart-list" class="max-h-72 overflow-y-auto my-4 space-y-3"></div>
+      
+      <div class="border-t border-slate-200 pt-4">
+        <div class="flex justify-between text-lg font-bold text-darkNeutral mb-4">
+          <span>Итого:</span>
+          <span id="cart-total-sum">$0</span>
+        </div>
+        <div class="flex gap-2">
+          <button id="send-tg-btn" class="flex-1 bg-[#2AABEE] text-white py-3 rounded-xl font-semibold hover:opacity-90 transition flex items-center justify-center gap-2">
+            <i class="fa-brands fa-telegram text-lg"></i> Telegram
+          </button>
+          <button id="send-wa-btn" class="flex-1 bg-[#25D366] text-white py-3 rounded-xl font-semibold hover:opacity-90 transition flex items-center justify-center gap-2">
+            <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+`;
+document.body.insertAdjacentHTML('beforeend', cartModalHTML);
+
+const cartModal = document.getElementById('cart-modal');
+const cartList = document.getElementById('cart-list');
+const cartBadge = document.getElementById('cart-badge');
+const cartTotalSum = document.getElementById('cart-total-sum');
+
+// 2. Форматирование цены в текущей валюте сайта
+function formatCartPrice(usdAmount) {
+  const rate = (typeof exchangeRates !== 'undefined' && exchangeRates[currentCurrency]) ? exchangeRates[currentCurrency].rate : 1;
+  const symbol = (typeof exchangeRates !== 'undefined' && exchangeRates[currentCurrency]) ? exchangeRates[currentCurrency].symbol : '$';
+
+  if (currentCurrency === 'USD') {
+    return symbol + Number(usdAmount.toFixed(2));
+  } else {
+    const converted = Math.round(usdAmount * rate);
+    return converted.toLocaleString('ru-RU') + ' ' + symbol;
+  }
+}
+
+// 3. Отрисовка и сохранение корзины
+function renderCart() {
+  localStorage.setItem('asia_mart_cart', JSON.stringify(cart));
+  cartList.innerHTML = '';
+  let totalItems = 0;
+  let totalUsd = 0;
+
+  if (cart.length === 0) {
+    cartList.innerHTML = '<p class="text-center text-slate-400 py-6 text-sm">Ваша корзина пока пуста</p>';
+  } else {
+    cart.forEach((item, index) => {
+      totalItems += item.qty;
+      const itemUsdSum = item.basePrice * item.qty;
+      totalUsd += itemUsdSum;
+
+      cartList.innerHTML += `
+        <div class="flex justify-between items-center bg-sandSoft p-3 rounded-xl">
+          <div class="pr-2">
+            <div class="font-semibold text-sm text-darkNeutral leading-snug">${item.name}</div>
+            <div class="text-xs text-slate-500 mt-0.5">${formatCartPrice(item.basePrice)} × ${item.qty} шт. = <b>${formatCartPrice(itemUsdSum)}</b></div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="updateCartQty(${index}, -1)" class="w-7 h-7 bg-white rounded-lg border border-slate-200 font-bold hover:bg-slate-100">-</button>
+            <span class="text-sm font-semibold w-5 text-center">${item.qty}</span>
+            <button onclick="updateCartQty(${index}, 1)" class="w-7 h-7 bg-white rounded-lg border border-slate-200 font-bold hover:bg-slate-100">+</button>
+          </div>
+        </div>`;
+    });
+  }
+
+  if (cartBadge) cartBadge.textContent = totalItems;
+  cartTotalSum.textContent = formatCartPrice(totalUsd);
+}
+
+window.updateCartQty = function(index, change) {
+  cart[index].qty += change;
+  if (cart[index].qty <= 0) cart.splice(index, 1);
+  renderCart();
+};
+
+// 4. Автоматическое добавление кнопок «В корзину» ко всем товарам с ценой
+function attachCartButtons() {
+  document.querySelectorAll('.product-price').forEach(priceEl => {
+    const card = priceEl.closest('div[class*="rounded"], article, .product-card') || priceEl.parentElement.parentElement;
+    if (!card || card.querySelector('.auto-add-cart-btn')) return;
+
+    const basePrice = parseFloat(priceEl.getAttribute('data-base-price'));
+    const titleEl = card.querySelector('h3, h4, .font-bold');
+    const name = titleEl ? titleEl.innerText.trim() : 'Товар из каталога';
+    const id = name.toLowerCase().replace(/\s+/g, '_');
+
+    const btn = document.createElement('button');
+    btn.className = 'auto-add-cart-btn mt-3 w-full bg-brandGreen hover:bg-dustyGreen text-white text-xs font-semibold py-2.5 px-4 rounded-xl transition flex items-center justify-center gap-2 shadow-sm';
+    btn.innerHTML = '<i class="fa-solid fa-cart-plus"></i> <span>В корзину</span>';
+
+    btn.onclick = (e) => {
+      e.preventDefault();
+      const found = cart.find(item => item.id === id);
+      found ? found.qty++ : cart.push({ id, name, basePrice, qty: 1 });
+      renderCart();
+
+      const oldHTML = btn.innerHTML;
+      btn.innerHTML = '<i class="fa-solid fa-check"></i> <span>Добавлено</span>';
+      btn.classList.replace('bg-brandGreen', 'bg-dustyGreen');
+      setTimeout(() => {
+        btn.innerHTML = oldHTML;
+        btn.classList.replace('bg-dustyGreen', 'bg-brandGreen');
+      }, 900);
+    };
+
+    priceEl.parentElement.appendChild(btn);
+  });
+}
+
+// 5. Открытие, закрытие и отправка заказа
+const openBtn = document.getElementById('cart-open-btn');
+if (openBtn) {
+  openBtn.onclick = () => {
+    renderCart();
+    cartModal.classList.remove('hidden');
+    cartModal.classList.add('flex');
+  };
+}
+
+document.getElementById('cart-close-btn').onclick = () => {
+  cartModal.classList.add('hidden');
+  cartModal.classList.remove('flex');
+};
+
+function buildOrderMessage() {
+  let text = `Здравствуйте! Хочу оформить заказ в ASIA MART «САПФИР» (Валюта: ${currentCurrency}):\n\n`;
+  let totalUsd = 0;
+
+  cart.forEach((item, i) => {
+    const itemSum = item.basePrice * item.qty;
+    totalUsd += itemSum;
+    text += `${i + 1}. ${item.name} — ${item.qty} шт. (${formatCartPrice(itemSum)})\n`;
+  });
+
+  text += `\nИтого: ${formatCartPrice(totalUsd)}`;
+  return encodeURIComponent(text);
+}
+
+document.getElementById('send-tg-btn').onclick = () => {
+  if (!cart.length) return alert('Сначала добавьте товары в корзину!');
+ window.open('https://t.me' + buildOrderMessage(), '_blank');
+};
+
+document.getElementById('send-wa-btn').onclick = () => {
+  if (!cart.length) return alert('Сначала добавьте товары в корзину!');
+ window.open('https://wa.me' + buildOrderMessage(), '_blank');
+};
+
+// Перехватываем смену валюты, чтобы в корзине тоже менялись цены
+const originalChangeCurrency = window.changeCurrency;
+window.changeCurrency = function(currency) {
+  if (originalChangeCurrency) originalChangeCurrency(currency);
+  renderCart();
+};
+
+// Запуск при загрузке и при переключении вкладок/поиске
+attachCartButtons();
+renderCart();
+setInterval(attachCartButtons, 1000);
 
 </script>
-    <script src="https://google.com"></script>
+    
 
     <!-- Плавающая кнопка онлайн-консультанта -->
 <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
