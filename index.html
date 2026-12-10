@@ -1482,7 +1482,7 @@ function attachCartButtons() {
     if (!card || card.querySelector('.auto-add-cart-btn')) return;
 
     const basePrice = parseFloat(priceEl.getAttribute('data-base-price'));
-    const titleEl = card.querySelector('h3, h4, .font-bold');
+    const titleEl = card.querySelector('h3, h4');
     const name = titleEl ? titleEl.innerText.trim() : 'Товар из каталога';
     const id = name.toLowerCase().replace(/\s+/g, '_');
 
