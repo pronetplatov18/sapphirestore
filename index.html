@@ -1235,7 +1235,7 @@
         <div class="p-5 pt-0 border-t border-slate-100 flex items-center justify-between mt-auto">
             <div>
                 <span class="text-[10px] text-slate-400 block">Цена</span>
-           <span class="product-price font-heading font-black text-lg text-brandRed" data-base-price="${product.price}">$${product.price}</span>
+          <span class="product-price font-heading font-black text-lg text-brandRed" data-base-price="${product.price}">${product.price.toLocaleString('ru-RU')} ₫</span>
             </div>
             <button onclick="openProductModal(${product.id})" class="bg-dustyGreen hover:bg-dustyGreenLight text-white font-bold text-xs px-4 py-2.5 rounded-xl transition-colors flex items-center gap-1.5 shadow-sm">
                 <span>Заказать</span> <i class="fa-solid fa-chevron-right text-[10px]"></i>
@@ -1393,13 +1393,13 @@ updatePricesOnSite();
         }
  // Курсы валют (базовая цена в долларах USD)
 const exchangeRates = {
-    USD: { rate: 1, symbol: '$' },
-    RUB: { rate: 90, symbol: '₽' },      // Укажите ваш актуальный курс рубля к доллару
-    KZT: { rate: 480, symbol: '₸' },     // Укажите ваш актуальный курс тенге к доллару
-    VND: { rate: 25400, symbol: '₫' }    // Укажите ваш актуальный курс донга к доллару
+    VND: { rate: 1, symbol: '₫' },          // Базовая валюта — донг (не умножается)
+    USD: { rate: 1 / 25400, symbol: '$' },  // Курс доллара от донга (25 400 VND = 1 USD)
+    RUB: { rate: 1 / 280, symbol: '₽' },    // Курс рубля от донга (280 VND = 1 RUB)
+    KZT: { rate: 1 / 53, symbol: '₸' }      // Курс тенге от донга (53 VND = 1 KZT)
 };
 
-let currentCurrency = 'USD'; // По умолчанию на сайте доллары
+let currentCurrency = 'VND'; // По умолчанию на сайте вьетнамский донг
 
 function changeCurrency(currency) {
     currentCurrency = currency;
@@ -1412,12 +1412,16 @@ function updatePricesOnSite() {
 
     document.querySelectorAll('.product-price').forEach(el => {
         const basePrice = parseFloat(el.getAttribute('data-base-price'));
-        
-        if (currentCurrency === 'USD') {
-            // Для долларов оставляем центы (например, $13.6)
-            el.innerText = symbol + basePrice;
+
+        if (currentCurrency === 'VND') {
+            // Для донгов выводим фиксированную цену с пробелами и знаком ₫
+            el.innerText = Math.round(basePrice).toLocaleString('ru-RU') + ' ' + symbol;
+        } else if (currentCurrency === 'USD') {
+            // Для долларов делим на курс и оставляем центы (например, $21.46)
+            const convertedPrice = basePrice * rate;
+            el.innerText = symbol + Number(convertedPrice.toFixed(2));
         } else {
-            // Для остальных валют округляем до целого числа
+            // Для RUB и KZT округляем до целого числа
             const convertedPrice = Math.round(basePrice * rate);
             el.innerText = convertedPrice.toLocaleString('ru-RU') + ' ' + symbol;
         }
@@ -1467,10 +1471,13 @@ const cartTotalSum = document.getElementById('cart-total-sum');
 // 2. Форматирование цены в текущей валюте сайта
 function formatCartPrice(usdAmount) {
   const rate = (typeof exchangeRates !== 'undefined' && exchangeRates[currentCurrency]) ? exchangeRates[currentCurrency].rate : 1;
-  const symbol = (typeof exchangeRates !== 'undefined' && exchangeRates[currentCurrency]) ? exchangeRates[currentCurrency].symbol : '$';
+  const symbol = (typeof exchangeRates !== 'undefined' && exchangeRates[currentCurrency]) ? exchangeRates[currentCurrency].symbol : '₫';
 
-  if (currentCurrency === 'USD') {
-    return symbol + Number(usdAmount.toFixed(2));
+  if (currentCurrency === 'VND') {
+    return Math.round(usdAmount).toLocaleString('ru-RU') + ' ' + symbol;
+  } else if (currentCurrency === 'USD') {
+    const converted = usdAmount * rate;
+    return symbol + Number(converted.toFixed(2));
   } else {
     const converted = Math.round(usdAmount * rate);
     return converted.toLocaleString('ru-RU') + ' ' + symbol;
