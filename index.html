@@ -1709,17 +1709,24 @@ updatePricesOnSite();
         }
 
         // Language toggle simulator
-        function changeLang(lang) {
-            currentLang = lang;
-            ['ru', 'vn', 'en'].forEach(l => {
-                const btn = document.getElementById(`lang-btn-${l}`);
-                if(l === lang) {
-                    btn.className = "text-brandGreen underline px-1 font-bold";
-                } else {
-                    btn.className = "text-slate-400 hover:text-white px-1";
-                }
-            });
+   function changeLang(lang) {
+    currentLang = lang;
+    ['ru', 'vn', 'en'].forEach(l => {
+        const btn = document.getElementById(`lang-btn-${l}`);
+        if(l === lang) {
+            btn.className = "text-brandGreen underline px-1 font-bold";
+        } else {
+            btn.className = "text-slate-400 hover:text-white px-1";
         }
+    });
+
+    const targetLang = lang === 'vn' ? 'vi' : lang;
+    const select = document.querySelector('.goog-te-combo');
+    if (select) {
+        select.value = targetLang;
+        select.dispatchEvent(new Event('change'));
+    }
+}
 
         // Mobile Nav Toggle
         function toggleMobileNav() {
@@ -1971,6 +1978,17 @@ setInterval(attachCartButtons, 1000);
         <span class="font-semibold text-sm">Консультант</span>
     </button>
 </div>
+<div id="google_translate_element" class="hidden"></div>
+<script type="text/javascript">
+function googleTranslateElementInit() {
+    new google.translate.TranslateElement({
+        pageLanguage: 'ru',
+        includedLanguages: 'ru,vi,en',
+        autoDisplay: false
+    }, 'google_translate_element');
+}
+</script>
+<script type="text/javascript" src="https://google.com"></script>
 
 </body>
 </html>
