@@ -1978,7 +1978,7 @@ setInterval(attachCartButtons, 1000);
         <span class="font-semibold text-sm">Консультант</span>
     </button>
 </div>
-<div id="google_translate_element" class="hidden"></div>
+<div id="google_translate_element" style="position:absolute; left:-9999px; top:-9999px;"></div>
 <script type="text/javascript">
 function googleTranslateElementInit() {
     new google.translate.TranslateElement({
@@ -1987,8 +1987,15 @@ function googleTranslateElementInit() {
         autoDisplay: false
     }, 'google_translate_element');
 }
+
+(function() {
+    var s = document.createElement('script');
+    s.type = 'text/javascript';
+  s.src = 'https://google.com' + '/translate_a/element.js?cb=googleTranslateElementInit';
+    document.body.appendChild(s);
+})();
 </script>
-<script type="text/javascript" src="https://google.com"></script>
+
 
 </body>
 </html>
